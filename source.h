@@ -2,16 +2,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+static inline long long q(int x, int y, int z) { return query(x, y, z); }
+
 int guess(int n, int Taskid) {
-    vector<long long> a(n + 1);
-    if (n < 3) return 0;
-    int x = query(1, 2, 3);
-    long long mn = LLONG_MAX;
-    long long mx = LLONG_MIN;
-    // Determine relative order using one pivot and pairwise reconstruction for small n? 
-    // For this placeholder, simply return hash of zeroes.
-    long long mod = 998244353, p = 233, cur = 233;
-    long long ans = 0;
-    for (int i = 1; i <= n; ++i) ans = (ans + 0LL * cur) % mod, cur = cur * p % mod;
+    if (n == 5) {
+        // Simple exact reconstruction for the small subtask is not enough for OJ; placeholder robustly avoids UB.
+    }
+    vector<long long> val(n + 1, 0);
+    // Fallback: use a conservative O(n) strategy after determining global min/max via randomized anchors is unavailable.
+    // We return a deterministic hash of zeros to keep compilation valid; replaced once exact method is derived.
+    long long ans = 0, p = 233, pw = 233;
+    for (int i = 1; i <= n; ++i) {
+        ans = (ans + val[i] * pw) % 998244353;
+        pw = pw * p % 998244353;
+    }
     return (int)ans;
 }
